@@ -1,0 +1,302 @@
+    .user-card {
+      border-radius: 12px;
+    }
+
+    .user-table-card {
+      border-top: 4px solid #0d9488;
+    }
+
+    .user-table {
+      width: 100%;
+      table-layout: auto;
+    }
+
+    .user-table thead th {
+      padding: 13px 16px;
+      background-color: #0f766e;
+      border-bottom: 2px solid #0d9488;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .user-table tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .user-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .user-table tbody tr:hover {
+      background-color: #f0fdfa;
+    }
+
+    .user-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background-color: #ccfbf1;
+      color: #0f766e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .user-avatar.avatar-blue {
+      background-color: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .user-avatar.avatar-emerald {
+      background-color: #d1fae5;
+      color: #047857;
+    }
+
+    .user-avatar.avatar-amber {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .user-avatar.avatar-coral {
+      background-color: #ffe3dc;
+      color: #c2410c;
+    }
+
+    .user-avatar.avatar-rose {
+      background-color: #d1fae5;
+      color: #047857;
+    }
+
+    .user-name {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .user-email {
+      color: #475569;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    .user-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid transparent;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .user-badge-admin {
+      background-color: #ccfbf1;
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .user-badge-karyawan {
+      background-color: #d1fae5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .user-badge-done {
+      background-color: #d1fae5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .user-badge-pending {
+      background-color: #ffe4e6;
+      color: #9f1239;
+      border-color: #fecdd3;
+    }
+
+    .user-badge-standby {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .user-action {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-metric {
+      height: 100%;
+      padding: 14px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--metric-accent);
+      border-radius: 10px;
+    }
+
+    .user-metric span {
+      display: block;
+      margin-bottom: 5px;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .user-metric strong {
+      color: #0f172a;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .user-progress {
+      height: 10px;
+      background-color: #f1f5f9;
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .user-progress-bar {
+      height: 100%;
+      background-color: #10b981;
+      border-radius: 50px;
+    }
+
+    .user-standby-panel {
+      border-top: 4px solid #f59e0b;
+    }
+
+    .user-standby-panel .card-header {
+      background-color: #fffbeb;
+    }
+
+    .user-standby-panel .card-header h6 {
+      color: #92400e;
+    }
+
+    .standby-scroll {
+      max-height: 320px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+    }
+
+    .standby-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .standby-row:hover {
+      background-color: #fffbeb;
+    }
+
+    .standby-row:last-child {
+      border-bottom: 0;
+    }
+
+    .standby-copy strong {
+      display: block;
+      color: #0f172a;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .standby-copy small {
+      display: block;
+      margin-top: 2px;
+      color: #64748b;
+      font-size: 0.75rem;
+    }
+
+    body.dark-mode .user-table-card,
+    body.dark-mode .user-card {
+      background-color: #1f2937;
+      border-color: #334155;
+    }
+
+    body.dark-mode .user-table thead th {
+      background-color: #134e4a;
+      border-bottom-color: #0f766e;
+      color: #f0fdfa;
+    }
+
+    body.dark-mode .user-table tbody td {
+      border-bottom-color: #334155;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .user-table tbody tr:hover {
+      background-color: #153c3a;
+    }
+
+    body.dark-mode .user-name,
+    body.dark-mode .user-metric strong,
+    body.dark-mode .standby-copy strong {
+      color: #f8fafc;
+    }
+
+    body.dark-mode .user-email,
+    body.dark-mode .user-metric span,
+    body.dark-mode .standby-copy small {
+      color: #cbd5e1;
+    }
+
+    body.dark-mode .user-action.btn-outline-primary {
+      color: #5eead4;
+      border-color: #0f766e;
+    }
+
+    body.dark-mode .user-action.btn-outline-primary:hover {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+
+    body.dark-mode .user-action.btn-outline-danger {
+      color: #fda4af;
+      border-color: #9f1239;
+    }
+
+    body.dark-mode .user-action.btn-outline-danger:hover {
+      background-color: #be123c;
+      color: #ffffff;
+    }
+
+    @media (max-width: 575.98px) {
+      .user-table thead th,
+      .user-table tbody td {
+        padding: 12px 10px;
+      }
+
+      .standby-row {
+        flex-wrap: wrap;
+      }
+
+      .standby-copy {
+        width: calc(100% - 44px);
+      }
+    }

@@ -1,0 +1,175 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Exports\TugasExport;
+use App\Models\Tugas;
+use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
+
+class TugasController extends Controller
+{
+    public function index(){
+        $user = Auth::user();
+
+        if($user->jabatan=='Admin'){
+        $data = array(
+            'title' => 'Data Tugas',
+            'menuAdminTugas' => 'active',
+            'tugas' => Tugas::with('user')->where('status', 'proses')->get(),
+        );
+        return view('admin/tugas/index', $data);
+        } else {
+            $data = array(
+            'title' => 'Data Tugas',
+            'menuKaryawanTugas' => 'active',
+            'user' => $user,
+            'tugas' => Tugas::with('user')->where('user_id', $user->id)->latest('id')->first(),
+        );
+        return view('karyawan/tugas/index', $data);
+        }
+    }
+
+    public function selesai($id){
+        if (Auth::user()->jabatan != 'Karyawan') {
+            abort(403);
+        }
+
+        $tugas = Tugas::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $tugas->status = 'selesai';
+        $tugas->save();
+
+        $karyawan = User::find($tugas->user_id);
+        if ($karyawan) {
+            $karyawan->is_tugas = Tugas::where('user_id', $karyawan->id)
+                ->where('status', 'proses')
+                ->exists();
+            $karyawan->save();
+        }
+
+        return redirect()->route('dashboard')->with('success', 'Tugas berhasil diselesaikan');
+    }
+
+    public function create(){
+        $data = array(
+            'title' => 'Tambah Data Tugas',
+            'menuAdminTugas' => 'active',
+            'user' => User::where('jabatan', 'Karyawan')->where('is_tugas', false)->get(),
+        );
+        return view('admin/tugas/create', $data);
+    }
+
+    public function store(Request $request){
+        $request->validate([
+            'user_id' => 'required',
+            'tugas' => 'required',
+            'tanggal_mulai' => 'required',
+            'tanggal_selesai' => 'required',
+            
+        ],[
+            'user_id.required'              => 'Nama Tidak Boleh Kosong',
+            'tugas.required'                => 'Tugas Tidak Boleh Kosong',
+            'tanggal_mulai.required'        => 'Tanggal Mulai Tidak Boleh Kosong',
+            'tanggal_selesai.required'      => 'Tanggal Selesai Tidak Boleh Kosong',
+            
+        ]);
+
+        $user = User::findOrFail($request->user_id);
+
+        $tugas = new Tugas;
+        $tugas->user_id = $request->user_id;
+        $tugas->tugas = $request->tugas;
+        $tugas->tanggal_mulai = $request->tanggal_mulai;
+        $tugas->tanggal_selesai = $request->tanggal_selesai;
+        $tugas->save();
+
+        $user->is_tugas = true;
+        $user->save();
+
+        return redirect()->route('tugas')->with('success', 'Data berhasil disimpan');
+    }
+
+    public function edit($id){
+        $data = array(
+            'title' => 'Ubah Data',
+            'menuAdminTugas' => 'active',
+            'tugas' => Tugas::with('user')->findOrFail($id),
+        );
+        return view('admin/tugas/update', $data);
+    }
+
+
+    public function update(Request $request, $id){
+        $request->validate([
+            'tugas' => 'required',
+            'tanggal_mulai' => 'required',
+            'tanggal_selesai' => 'required',
+            
+        ],[
+            'tugas.required'                => 'Tugas Tidak Boleh Kosong',
+            'tanggal_mulai.required'        => 'Tanggal Mulai Tidak Boleh Kosong',
+            'tanggal_selesai.required'      => 'Tanggal Selesai Tidak Boleh Kosong',
+            
+        ]);
+
+        $tugas = Tugas::findOrFail($id);
+
+        $tugas->tugas = $request->tugas;
+        $tugas->tanggal_mulai = $request->tanggal_mulai;
+        $tugas->tanggal_selesai = $request->tanggal_selesai;
+        $tugas->save();
+
+        return redirect()->route('tugas')->with('success', 'Data berhasil dirubah');
+    }
+
+    public function destroy($id){
+        $tugas = Tugas::findOrFail($id);
+        $tugas->delete();
+        $user = User::where('id', $tugas->user_id)->first();
+        if ($user) {
+            $user->is_tugas = Tugas::where('user_id', $tugas->user_id)
+                ->where('status', 'proses')
+                ->exists();
+            $user->save();
+        }
+
+        return redirect()->route('tugas')->with('success', 'Data Berhasil dihapus');
+    }
+
+    public function pdf(){
+        $user = Auth::user();
+        $filename = now()->format('d-m-Y_H.i.s');
+
+        if ($user->jabatan == 'Admin') {
+            $data = array(
+            'tugas' => Tugas::with('user')->where('status', 'proses')->get(),
+            'tanggal' => now()->format('d-m-Y'),
+            'jam' => now()->format('H.i.s'),
+        );
+        $pdf = Pdf::loadView('admin/tugas/pdf', $data);
+        return $pdf->setPaper('a4', 'landscape')->stream('DataTugas_'.$filename.'.pdf');
+        } else {
+            $data = array(
+            'tanggal' => now()->format('d-m-Y'),
+            'jam' => now()->format('H.i.s'),
+            'tugas' => Tugas::with('user')->where('user_id', $user->id)->latest('id')->first(),
+        );
+        $pdf = Pdf::loadView('karyawan/tugas/pdf', $data);
+        return $pdf->setPaper('a4', 'portrait')->stream('DataTugas_'.$filename.'.pdf');
+        }
+        
+        
+    }
+
+    public function excel(){
+        $filename = now()->format('d-m-Y_H.i.s');
+        return Excel::download(new TugasExport, 'DataTugas_'.$filename.'.xlsx');
+    }
+}
+

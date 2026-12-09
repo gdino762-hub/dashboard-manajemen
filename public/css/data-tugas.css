@@ -1,0 +1,243 @@
+    .tugas-header-card {
+        padding: 22px 24px;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        background-color: #ffffff;
+    }
+
+    .tugas-header-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background-color: #ccfbf1;
+        color: #0f766e;
+        display: grid;
+        place-items: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .tugas-header-title {
+        margin: 0;
+        color: #0f172a;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .tugas-header-subtitle {
+        margin: 4px 0 0;
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .tugas-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 10px;
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+    }
+
+    .tugas-btn:hover,
+    .tugas-btn:focus {
+        color: #ffffff;
+        text-decoration: none;
+        opacity: 0.92;
+    }
+
+    .tugas-btn-primary { background-color: #0d9488; }
+    .tugas-btn-excel { background-color: #10b981; }
+    .tugas-btn-pdf { background-color: #ef4444; }
+
+    .kpi-card {
+        height: 100%;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid var(--kpi-accent);
+        background-color: #ffffff;
+    }
+
+    .kpi-teal { --kpi-accent: #0d9488; }
+    .kpi-amber { --kpi-accent: #f59e0b; }
+    .kpi-emerald { --kpi-accent: #10b981; }
+    .kpi-rose { --kpi-accent: #ef4444; }
+
+    .kpi-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    .kpi-icon.teal { background-color: #ccfbf1; color: #0f766e; }
+    .kpi-icon.amber { background-color: #fffbeb; color: #f59e0b; }
+    .kpi-icon.emerald { background-color: #ecfdf5; color: #10b981; }
+    .kpi-icon.rose { background-color: #fef2f2; color: #ef4444; }
+
+    .kpi-label {
+        margin-bottom: 4px;
+        color: #64748b;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .kpi-value {
+        color: #0f172a;
+        font-size: 1.6rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .tugas-card {
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid #0d9488;
+        background-color: #ffffff;
+    }
+
+    .tugas-table {
+        width: 100%;
+        table-layout: auto;
+    }
+
+    .tugas-table thead th {
+        padding: 13px 16px;
+        background-color: #0f766e;
+        color: #ffffff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .tugas-table tbody td {
+        padding: 13px 16px;
+        color: #334155;
+        vertical-align: middle;
+    }
+
+    .tugas-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .tugas-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 0.75rem;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    .tugas-name {
+        color: #0f172a;
+        font-weight: 700;
+    }
+
+    .tugas-text {
+        margin-bottom: 5px;
+        color: #0f172a;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    .soft-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 50px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .pill-done { background-color: #dcfce7; color: #166534; }
+    .pill-progress { background-color: #fef3c7; color: #92400e; }
+    .pill-start { background-color: #f0fdfa; color: #0d9488; }
+    .pill-finish { background-color: #d1fae5; color: #047857; }
+    .pill-late { background-color: #ffe3dc; color: #c2410c; }
+    .pill-planned { background-color: #ccfbf1; color: #0f766e; }
+
+    .tugas-actions {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .tugas-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tugas-action.show { background-color: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
+    .tugas-action.show:hover { background-color: #0284c7; color: #ffffff; }
+    .tugas-action.edit { background-color: #fef3c7; border-color: #fde68a; color: #92400e; }
+    .tugas-action.edit:hover { background-color: #f59e0b; color: #ffffff; }
+    .tugas-action.destroy { background-color: #fee2e2; border-color: #fecaca; color: #991b1b; }
+    .tugas-action.destroy:hover { background-color: #ef4444; color: #ffffff; }
+
+    .deadline-item {
+        height: 100%;
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid var(--deadline-accent);
+        background-color: #ffffff;
+    }
+
+    .deadline-late { --deadline-accent: #ef4444; }
+    .deadline-soon { --deadline-accent: #f59e0b; }
+    .deadline-planned { --deadline-accent: #0d9488; }
+
+    .deadline-name {
+        margin-bottom: 4px;
+        color: #0f172a;
+        font-weight: 700;
+    }
+
+    .deadline-task {
+        margin-bottom: 10px;
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    .deadline-empty {
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid #a7f3d0;
+        background-color: #ecfdf5;
+        color: #065f46;
+        font-weight: 600;
+    }
+
+    @media (max-width: 575.98px) {
+        .tugas-header-card {
+            padding: 18px;
+        }
+
+        .tugas-btn {
+            flex: 1 1 auto;
+        }
+    }
