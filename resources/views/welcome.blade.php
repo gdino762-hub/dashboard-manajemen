@@ -340,7 +340,7 @@
                 <span class="contact-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
                 <div>
                   <h3>Alamat</h3>
-                  <p>Jl. Jend. Sudirman No. 45, Terban, Kec. Gondokusuman, Kota Yogyakarta, DIY 55223</p>
+                  <p>Jl. Gn. Bulu No.89, RT.34, Bandut Lor, Argorejo, Kec. Sedayu, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55752</p>
                 </div>
               </div>
               <div class="contact-item">
