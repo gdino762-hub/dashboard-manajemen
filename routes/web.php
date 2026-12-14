@@ -11,14 +11,37 @@ use App\Http\Controllers\SopController;
 use App\Http\Controllers\TugasController;
 use App\Http\Controllers\UserController;
 use App\Models\Tugas;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    $totalTugas = Tugas::count();
+    $tugasProses = Tugas::where('status', 'proses')->count();
+    $tugasSelesai = Tugas::where('status', 'selesai')->count();
+    $tugasTerbaru = Tugas::with('user')->latest()->take(3)->get();
+
+    $totalKaryawan = User::where('jabatan', 'Karyawan')->count();
+    $progresTim = $totalTugas > 0 ? round(($tugasSelesai / $totalTugas) * 100) : 0;
+
+    $authUser = Auth::user();
+    if ($authUser && $authUser->jabatan === 'Karyawan') {
+        $tugasKaryawanList = Tugas::where('user_id', $authUser->id)->latest()->take(3)->get();
+        $tugasKaryawanSelesai = Tugas::where('user_id', $authUser->id)->where('status', 'selesai')->count();
+    } else {
+        $tugasKaryawanList = $tugasTerbaru;
+        $tugasKaryawanSelesai = $tugasSelesai;
+    }
+
     return view('welcome', [
-        'totalTugas' => Tugas::count(),
-        'tugasProses' => Tugas::where('status', 'proses')->count(),
-        'tugasSelesai' => Tugas::where('status', 'selesai')->count(),
-        'tugasTerbaru' => Tugas::with('user')->latest()->take(3)->get(),
+        'totalTugas' => $totalTugas,
+        'tugasProses' => $tugasProses,
+        'tugasSelesai' => $tugasSelesai,
+        'tugasTerbaru' => $tugasTerbaru,
+        'totalKaryawan' => $totalKaryawan,
+        'progresTim' => $progresTim,
+        'tugasKaryawanList' => $tugasKaryawanList,
+        'tugasKaryawanSelesai' => $tugasKaryawanSelesai,
     ]);
 })->name('welcome');
 

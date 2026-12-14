@@ -237,10 +237,10 @@
                 <div class="col-lg-5">
                   <div class="role-visual role-visual-admin">
                     <span class="role-visual-title">Panel Admin</span>
-                    <div class="role-visual-row"><span>Total karyawan</span><strong>18</strong></div>
-                    <div class="role-visual-row"><span>Tugas aktif</span><strong>8</strong></div>
-                    <div class="role-visual-row"><span>Laporan bulan ini</span><span class="mini-badge badge-emerald">Siap</span></div>
-                    <div class="role-visual-row"><span>Progres tim</span><span class="mini-badge badge-teal">67%</span></div>
+                    <div class="role-visual-row"><span>Total karyawan</span><strong>{{ $totalKaryawan }}</strong></div>
+                    <div class="role-visual-row"><span>Tugas aktif</span><strong>{{ $tugasProses }}</strong></div>
+                    <div class="role-visual-row"><span>Laporan bulan ini</span><span class="mini-badge badge-emerald">{{ $totalTugas > 0 ? 'Siap' : 'Belum ada' }}</span></div>
+                    <div class="role-visual-row"><span>Progres tim</span><span class="mini-badge badge-teal">{{ $progresTim }}%</span></div>
                   </div>
                 </div>
               </div>
@@ -262,10 +262,19 @@
                 <div class="col-lg-5">
                   <div class="role-visual role-visual-karyawan">
                     <span class="role-visual-title">Tugas Saya</span>
-                    <div class="role-visual-row"><span>Laporan bulanan</span><span class="mini-badge badge-emerald">Selesai</span></div>
-                    <div class="role-visual-row"><span>Data karyawan</span><span class="mini-badge badge-amber">Proses</span></div>
-                    <div class="role-visual-row"><span>Jadwal mingguan</span><span class="mini-badge badge-amber">Proses</span></div>
-                    <div class="role-visual-row"><span>Tugas selesai</span><strong>16</strong></div>
+                    @forelse ($tugasKaryawanList as $item)
+                      <div class="role-visual-row">
+                        <span>{{ \Illuminate\Support\Str::limit($item->tugas, 28) }}</span>
+                        @if ($item->status == 'selesai')
+                          <span class="mini-badge badge-emerald">Selesai</span>
+                        @else
+                          <span class="mini-badge badge-amber">Proses</span>
+                        @endif
+                      </div>
+                    @empty
+                      <div class="role-visual-row"><span>Belum ada tugas</span><span></span></div>
+                    @endforelse
+                    <div class="role-visual-row"><span>Tugas selesai</span><strong>{{ $tugasKaryawanSelesai }}</strong></div>
                   </div>
                 </div>
               </div>
