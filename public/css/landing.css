@@ -1,4 +1,6 @@
 :root {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
   --bg-sand: #faf8f5;
   --surface-white: #ffffff;
   --teal-main: #0d9488;
@@ -35,7 +37,7 @@ html {
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   color: var(--text-body);
   background-color: var(--surface-white);
   -webkit-font-smoothing: antialiased;
@@ -49,7 +51,7 @@ h1, h2, h3, h4, h5, h6,
 .preview-stat strong,
 .role-panel h3,
 .site-footer strong {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   color: var(--text-heading);
 }
 
@@ -98,9 +100,11 @@ section[id] {
 }
 
 .site-navbar .navbar-nav .nav-link {
+  font-family: var(--font-body);
   color: var(--text-body);
   font-size: 0.925rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
   padding: 8px 13px;
   border-radius: 10px;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -141,6 +145,7 @@ section[id] {
 }
 
 .btn-main-custom {
+  font-family: var(--font-body);
   background-color: var(--teal-main);
   border: 1px solid var(--teal-main);
   color: var(--surface-white);
@@ -148,6 +153,7 @@ section[id] {
   padding: 12px 25px;
   font-weight: 700;
   font-size: 0.925rem;
+  letter-spacing: 0.01em;
   box-shadow: 0 8px 18px rgba(13, 148, 136, 0.22);
   transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
@@ -162,6 +168,7 @@ section[id] {
 }
 
 .btn-accent-custom {
+  font-family: var(--font-body);
   background-color: var(--coral-main);
   border: 1px solid var(--coral-main);
   color: var(--surface-white);
@@ -169,6 +176,7 @@ section[id] {
   padding: 12px 25px;
   font-weight: 700;
   font-size: 0.925rem;
+  letter-spacing: 0.01em;
   box-shadow: 0 8px 18px rgba(255, 107, 74, 0.22);
   transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
@@ -183,6 +191,7 @@ section[id] {
 }
 
 .btn-outline-custom {
+  font-family: var(--font-body);
   background-color: var(--surface-white);
   border: 1px solid var(--hairline);
   color: var(--text-heading);
@@ -190,6 +199,7 @@ section[id] {
   padding: 12px 25px;
   font-weight: 700;
   font-size: 0.925rem;
+  letter-spacing: 0.01em;
   transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -248,6 +258,7 @@ section[id] {
 }
 
 .hero-badge {
+  font-family: var(--font-body);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -274,8 +285,8 @@ section[id] {
 .hero-title {
   font-size: clamp(2.15rem, 4.2vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.13;
-  letter-spacing: -0.035em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   margin-bottom: 20px;
 }
 
@@ -289,7 +300,8 @@ section[id] {
   max-width: 570px;
   color: var(--text-body);
   font-size: 1.05rem;
-  line-height: 1.75;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
   margin-bottom: 30px;
 }
 
@@ -424,6 +436,7 @@ section[id] {
   font-size: 1.6rem;
   font-weight: 800;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .preview-list {
@@ -515,10 +528,12 @@ section[id] {
 }
 
 .status-badge {
+  font-family: var(--font-body);
   padding: 5px 10px;
   border-radius: 50px;
   font-size: 0.7rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -578,8 +593,8 @@ section[id] {
 .section-heading h2 {
   font-size: 2.1rem;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   margin-bottom: 12px;
 }
 
@@ -848,6 +863,7 @@ section[id] {
 
 .role-visual-row strong {
   color: var(--text-heading);
+  font-variant-numeric: tabular-nums;
 }
 
 .mini-badge {
@@ -877,9 +893,10 @@ section[id] {
   color: var(--surface-white);
   display: grid;
   place-items: center;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   margin-bottom: 18px;
   transition: transform 0.25s ease;
 }
