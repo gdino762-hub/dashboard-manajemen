@@ -261,7 +261,7 @@
                 </div>
                 <div class="col-lg-5">
                   <div class="role-visual role-visual-karyawan">
-                    <span class="role-visual-title">Tugas Saya</span>
+                    <span class="role-visual-title">Panel Karyawan</span>
                     @forelse ($tugasKaryawanList as $item)
                       <div class="role-visual-row">
                         <span>{{ \Illuminate\Support\Str::limit($item->tugas, 28) }}</span>
