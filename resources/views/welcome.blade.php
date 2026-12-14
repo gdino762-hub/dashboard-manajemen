@@ -340,7 +340,7 @@
                 <span class="contact-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
                 <div>
                   <h3>Alamat</h3>
-                  <p>Creativemu Academy, Bantul, Yogyakarta</p>
+                  <p>Jl. Jend. Sudirman No. 45, Terban, Kec. Gondokusuman, Kota Yogyakarta, DIY 55223</p>
                 </div>
               </div>
               <div class="contact-item">
@@ -354,7 +354,7 @@
                 <span class="contact-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
                 <div>
                   <h3>Email</h3>
-                  <p>test@manajementugas.id</p>
+                  <p>gdino762@gmail.com</p>
                 </div>
               </div>
               <p class="contact-note">Untuk bantuan akses akun, penyesuaian hak pengguna, dan pendampingan penggunaan aplikasi.</p>
