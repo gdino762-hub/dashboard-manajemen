@@ -48,7 +48,7 @@
                     <thead>
                         <tr>
                             <th style="width: 60px; text-align: center;">NO</th>
-                            <th>KARYAWAN</th>
+                            <th class="sticky-col-name">KARYAWAN</th>
                             <th>KEGIATAN DIKERJAKAN</th>
                             <th>KENDALA</th>
                             <th>STATUS</th>
@@ -58,7 +58,7 @@
                         @forelse ($logbooks as $item)
                             <tr>
                                 <td style="text-align: center;">{{ $loop->iteration }}</td>
-                                <td style="white-space: nowrap; font-weight: 600;">{{ $item->user->nama ?? '-' }}</td>
+                                <td class="sticky-col-name" style="white-space: nowrap; font-weight: 600;">{{ $item->user->nama ?? '-' }}</td>
                                 <td>{!! nl2br(e($item->kegiatan)) !!}</td>
                                 <td>{{ $item->kendala ?: '-' }}</td>
                                 <td style="white-space: nowrap;">

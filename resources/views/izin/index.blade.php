@@ -275,7 +275,7 @@
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Nama Karyawan</th>
+                                <th class="sticky-col-name">Nama Karyawan</th>
                                 <th>Jenis</th>
                                 <th>Tanggal &amp; Durasi</th>
                                 <th>Keterangan &amp; Bukti</th>
@@ -290,7 +290,7 @@
                                 @endphp
                                 <tr class="izin-row izin-row--{{ $item->status === 'menunggu' ? 'menunggu' : ($item->status === 'disetujui' ? 'disetujui' : 'ditolak') }}">
                                     <td><span class="izin-num">{{ $loop->iteration }}</span></td>
-                                    <td>
+                                    <td class="sticky-col-name">
                                         <div class="izin-person">
                                             <span class="izin-avatar">{{ strtoupper(substr($item->user->nama ?? 'U', 0, 1)) }}</span>
                                             <span class="izin-person-name">{{ $item->user->nama ?? '-' }}</span>

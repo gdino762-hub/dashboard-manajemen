@@ -97,6 +97,50 @@
     });
 </script>
 
+<script>
+    (function () {
+        function syncStickyShadow(el) {
+            if (!el || !el.classList) return;
+            if (el.scrollLeft > 2) {
+                el.classList.add('is-scrolled');
+            } else {
+                el.classList.remove('is-scrolled');
+            }
+        }
+
+        document.addEventListener('scroll', function (event) {
+            var target = event.target;
+            if (target && target.nodeType === 1 && target.classList && target.classList.contains('table-responsive')) {
+                syncStickyShadow(target);
+            }
+        }, true);
+
+        function initStickyShadow() {
+            document.querySelectorAll('.table-responsive').forEach(function (el) {
+                syncStickyShadow(el);
+                if (el.dataset.stickyScrollBound === '1') return;
+                el.dataset.stickyScrollBound = '1';
+                el.addEventListener('scroll', function () {
+                    syncStickyShadow(el);
+                }, { passive: true });
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initStickyShadow);
+        } else {
+            initStickyShadow();
+        }
+
+        if (window.jQuery) {
+            jQuery(document).on('init.dt draw.dt', function () {
+                initStickyShadow();
+                document.querySelectorAll('.table-responsive').forEach(syncStickyShadow);
+            });
+        }
+    })();
+</script>
+
 </body>
 
 </html>

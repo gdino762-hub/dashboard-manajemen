@@ -94,7 +94,7 @@
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Nama Karyawan</th>
+                                <th class="sticky-col-name">Nama Karyawan</th>
                                 <th>Jabatan</th>
                                 <th>Tanggal</th>
                                 <th>Jam Masuk</th>
@@ -107,7 +107,7 @@
                             @forelse ($dataPresensi as $item)
                                 <tr class="presensi-row presensi-row--{{ $item->status === 'Hadir' ? 'hadir' : ($item->status === 'Terlambat' ? 'terlambat' : 'izin') }}">
                                     <td><span class="presensi-num">{{ $loop->iteration }}</span></td>
-                                    <td>
+                                    <td class="sticky-col-name">
                                         <div class="presensi-person">
                                             <span class="presensi-avatar">{{ strtoupper(substr($item->user->nama ?? 'U', 0, 1)) }}</span>
                                             <span class="presensi-person-name">{{ $item->user->nama ?? '-' }}</span>

@@ -104,7 +104,7 @@
                 <thead>
                     <tr class="text-center">
                         <th>No</th>
-                        <th>Nama Karyawan</th>
+                        <th class="sticky-col-name">Nama Karyawan</th>
                         <th>Tugas</th>
                         <th>Tanggal Mulai</th>
                         <th>Tanggal Selesai</th>
@@ -128,7 +128,7 @@
                         <tr>
                             <td class="text-center">{{ $loop->iteration }}</td>
 
-                            <td>
+                            <td class="sticky-col-name">
                                 <div class="d-flex align-items-center justify-content-center">
                                     <div class="tugas-avatar mr-2" style="background-color: {{ $avatarStyle['background-color'] }}; color: {{ $avatarStyle['color'] }};">
                                         {{ strtoupper(substr($item->user->nama, 0, 2)) }}

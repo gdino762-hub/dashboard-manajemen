@@ -42,7 +42,7 @@
           <thead>
             <tr class="text-center">
               <th>Nomor</th>
-              <th>Nama</th>
+              <th class="sticky-col-name">Nama</th>
               <th>Email</th>
               <th>Jabatan</th>
               <th>Status</th>
@@ -55,7 +55,7 @@
             @foreach ($user as $item)
             <tr>
               <td class="text-center">{{ $loop->iteration }}</td>
-              <td>
+              <td class="sticky-col-name">
                 <div class="user-identity">
                   <span class="user-avatar {{ $avatarColors[$loop->index % 5] }}">{{ strtoupper(substr($item->nama, 0, 2)) }}</span>
                   <span class="user-name">{{ $item->nama }}</span>

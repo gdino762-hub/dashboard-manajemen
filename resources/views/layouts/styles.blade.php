@@ -872,4 +872,134 @@ body.dark-mode .presensi-clock-banner .presensi-badge--izin {
     border-color: rgba(255, 138, 101, 0.45) !important;
     color: #ff8a65 !important;
 }
+
+/* ============================================================
+   Sticky Name Column — hanya pada tampilan mobile/layar kecil.
+   Kolom identitas utama (Nama User / Nama Karyawan) tetap
+   diam di sisi kiri saat tabel digeser horizontal.
+   ============================================================ */
+@media (max-width: 767.98px) {
+    /* Pembungkus tabel harus bisa digeser horizontal & tidak memotong sticky */
+    .table-responsive,
+    .dataTables_wrapper .dataTables_scrollBody,
+    .dataTables_wrapper .dataTables_scrollHead {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-responsive > .table,
+    .dataTables_wrapper .dataTables_scrollBody > .table {
+        margin-bottom: 0;
+    }
+
+    .table-responsive,
+    .dataTables_wrapper,
+    #page-real-content .card,
+    .presensi-table {
+        overflow: visible;
+    }
+
+    /* Kolom nama: tetap menempel di kiri */
+    .sticky-col-name {
+        position: sticky !important;
+        left: 0;
+        min-width: 135px;
+        max-width: 165px;
+        vertical-align: middle;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    /* Header sticky di atas konten kolom lain */
+    thead th.sticky-col-name,
+    .table thead th.sticky-col-name {
+        z-index: 3;
+        background-color: #0f766e !important;
+        color: #ffffff !important;
+        border-right: none !important;
+        box-shadow: none;
+        transition: box-shadow 0.2s ease;
+    }
+
+    /* Sel data sticky dengan latar solid agar kolom lain tidak menembus */
+    tbody td.sticky-col-name,
+    .table tbody td.sticky-col-name {
+        z-index: 2;
+        background-color: #ffffff !important;
+        border-right: none !important;
+        box-shadow: none;
+        transition: box-shadow 0.2s ease;
+    }
+
+    /* Bayangan pemisah hanya muncul saat tabel digeser horizontal */
+    .table-responsive.is-scrolled tbody td.sticky-col-name {
+        box-shadow: 6px 0 12px -4px rgba(15, 23, 42, 0.12);
+    }
+
+    .table-responsive.is-scrolled thead th.sticky-col-name {
+        box-shadow: 6px 0 12px -4px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Samakan warna hover dengan tema masing-masing tabel */
+    tbody tr:hover td.sticky-col-name {
+        background-color: #f0fdfa !important;
+    }
+
+    .user-table tbody tr:hover td.sticky-col-name {
+        background-color: #f0fdfa !important;
+    }
+
+    .tugas-table tbody tr:hover td.sticky-col-name {
+        background-color: #f8fafc !important;
+    }
+
+    .izin-row--menunggu:hover td.sticky-col-name {
+        background-color: #fffbeb !important;
+    }
+
+    .izin-row--disetujui:hover td.sticky-col-name {
+        background-color: #ecfdf5 !important;
+    }
+
+    .izin-row--ditolak:hover td.sticky-col-name {
+        background-color: #fff7ed !important;
+    }
+
+    .presensi-row--hadir:hover td.sticky-col-name {
+        background-color: #f0fdf4 !important;
+    }
+
+    .presensi-row--terlambat:hover td.sticky-col-name {
+        background-color: #fffbeb !important;
+    }
+
+    .presensi-row--izin:hover td.sticky-col-name {
+        background-color: #fff7ed !important;
+    }
+
+    /* Dashboard performa: header tabel berlatar terang, jaga konsistensi */
+    .admin-dashboard #tabelPerformaKaryawan thead th.sticky-col-name {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+    }
+
+    /* Dark mode: tetap solid, bukan transparan */
+    body.dark-mode thead th.sticky-col-name,
+    body.dark-mode .table thead th.sticky-col-name,
+    body.dark-mode .admin-dashboard #tabelPerformaKaryawan thead th.sticky-col-name {
+        background-color: #134e4a !important;
+        color: #f8fafc !important;
+        border-right: none !important;
+    }
+
+    body.dark-mode tbody td.sticky-col-name,
+    body.dark-mode .table tbody td.sticky-col-name {
+        background-color: #1e293b !important;
+        border-right: none !important;
+    }
+
+    body.dark-mode tbody tr:hover td.sticky-col-name {
+        background-color: #263348 !important;
+    }
+}
 </style>

@@ -370,7 +370,7 @@
                                     <thead>
                                         <tr>
                                             <th class="text-center" style="width: 50px;">No</th>
-                                            <th class="sortable-th" data-sort-key="nama" data-sort-type="text">
+                                            <th class="sortable-th sticky-col-name" data-sort-key="nama" data-sort-type="text">
                                                 Nama Karyawan <i class="fas fa-sort sort-icon"></i>
                                             </th>
                                             <th class="text-center sortable-th" data-sort-key="persen" data-sort-type="number">
@@ -401,7 +401,7 @@
                                                 data-rasio="{{ $rasioNilai }}"
                                                 data-logbook="{{ (int) ($row['total_logbook'] ?? 0) }}">
                                                 <td class="text-center row-num">{{ $index + 1 }}</td>
-                                                <td>
+                                                <td class="sticky-col-name">
                                                     <button type="button"
                                                             class="btn-emp-detail"
                                                             data-user-id="{{ $row['user_id'] ?? '' }}"
